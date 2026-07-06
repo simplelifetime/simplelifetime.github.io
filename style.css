@@ -1,0 +1,273 @@
+/* Jon Barron / academic personal page style
+   Reference: https://richar-du.github.io/, https://jonbarron.info/ */
+
+:root {
+  --text: #222;
+  --muted: #555;
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --bg: #fff;
+  --max-width: 820px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover { color: var(--link-hover); }
+
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* Top language switch */
+.lang-switch {
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 14px 0 0;
+}
+.lang-switch a { margin-left: 4px; }
+.lang-switch .current { color: var(--text); }
+
+/* === About / Header === */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 30px;
+  align-items: center;
+  padding: 30px 0 10px;
+}
+.about .text {
+  font-size: 14px;
+  text-align: justify;
+}
+.about .name {
+  display: block;
+  text-align: center;
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.about p { margin: 0 0 12px; }
+.about .links {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.about .links .sep {
+  color: #999;
+  margin: 0 4px;
+}
+.about .photo img {
+  width: 100%;
+  display: block;
+  border-radius: 15px;
+}
+.about .highlight {
+  color: #FF8C00;
+  text-align: justify;
+}
+
+/* === Section heading (mirrors <heading> in Jon Barron template) === */
+.section {
+  padding: 20px 0 10px;
+}
+.heading {
+  font-size: 24px;
+  font-weight: 400;
+  display: block;
+  margin: 0 0 6px;
+}
+.section > p { margin: 6px 0 0; text-align: justify; }
+
+/* === Publication / Project list === */
+.pub {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  gap: 0;
+  padding: 10px 0 0;
+}
+.pub .thumb {
+  padding: 10px 20px 0 20px;
+  vertical-align: top;
+}
+.pub .thumb img {
+  width: 100%;
+  display: block;
+  background: #f4f4f4;
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+.pub .thumb img:hover {
+  transform: scale(1.04);
+}
+.pub .info {
+  padding: 0 20px 10px 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.papertitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+.pub .info a:first-child .papertitle { color: var(--link); }
+.pub .info a:first-child:hover .papertitle { color: var(--link-hover); }
+
+/* === Education / Experience entries === */
+.entry {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+  padding: 16px 0;
+}
+.entry .logo {
+  text-align: center;
+  padding: 0 20px;
+}
+.entry .logo img {
+  max-width: 70%;
+  width: 60%;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.entry .logo img:hover {
+  transform: scale(1.04);
+}
+.entry .body {
+  padding: 0 20px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.entry .body .papertitle { font-size: 16px; font-weight: 700; }
+
+/* Entry without logo (e.g. experience) — full-width body */
+.entry-no-logo {
+  grid-template-columns: 1fr;
+}
+.entry-no-logo .body {
+  padding: 0;
+}
+
+/* === Open-source projects (bullet list) === */
+.projects-list {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+.projects-list li {
+  padding-top: 5px;
+}
+
+/* === Publication list (no thumbnail variant) === */
+.pub-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pub-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.pub-list li:last-child {
+  border-bottom: none;
+}
+.pub-list .papertitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--link);
+}
+.pub-list .papertitle:hover { color: var(--link-hover); }
+.pub-list .venue { color: var(--muted); }
+.pub-list .meta { font-size: 13px; color: var(--muted); }
+
+/* === Skill list === */
+.skill-list {
+  margin: 8px 0 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+.skill-list li {
+  padding-top: 4px;
+  font-size: 14px;
+}
+
+/* === Footer === */
+.footer {
+  padding: 40px 0 30px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* === Print === */
+@media print {
+  a { color: inherit; text-decoration: underline; }
+  .lang-switch { display: none; }
+  .footer { padding: 20px 0 10px; }
+  body { font-size: 12px; }
+  .about .name { font-size: 24px; }
+  .heading { font-size: 18px; }
+  .papertitle { font-size: 13px; }
+  .pub-list .papertitle { font-size: 13px; }
+}
+
+/* === Mobile === */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  main { padding: 0 14px; }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 0 6px;
+  }
+  .about .photo {
+    max-width: 220px;
+    margin: 0 auto;
+    order: -1;
+  }
+  .about .name { font-size: 26px; }
+  .pub, .entry {
+    grid-template-columns: 1fr;
+  }
+  .pub .thumb {
+    padding: 10px 0 0 0;
+    max-width: 280px;
+  }
+  .pub .info {
+    padding: 6px 0 14px 0;
+  }
+  .entry {
+    padding: 12px 0;
+  }
+  .entry .logo {
+    padding: 0;
+    max-width: 160px;
+  }
+  .entry .logo img { width: 100%; max-width: 100%; }
+  .entry .body { padding: 6px 0 0 0; }
+  .heading { font-size: 22px; }
+}
